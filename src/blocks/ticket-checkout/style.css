@@ -1,0 +1,89 @@
+.tixfin-checkout__inner {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	max-width: 480px;
+}
+
+.tixfin-checkout__event-name {
+	margin: 0;
+}
+
+.tixfin-checkout__event-meta {
+	margin: 0;
+	opacity: 0.75;
+}
+
+.tixfin-checkout__tickets {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.tixfin-ticket-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.5rem 0;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.tixfin-ticket-row__info {
+	display: flex;
+	flex-direction: column;
+}
+
+.tixfin-ticket-row__price {
+	opacity: 0.75;
+	font-size: 0.9rem;
+}
+
+.tixfin-ticket-row__qty {
+	width: 4rem;
+}
+
+.tixfin-sold-out {
+	opacity: 0.6;
+	font-style: italic;
+}
+
+.tixfin-checkout__voucher {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.tixfin-checkout__form {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.tixfin-field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.tixfin-checkout__total {
+	font-weight: 600;
+	font-size: 1.1rem;
+}
+
+.tixfin-checkout__error {
+	color: #b32d2e;
+}
+
+.tixfin-notice {
+	padding: 1rem;
+	border: 1px dashed rgba(0, 0, 0, 0.2);
+	border-radius: 4px;
+	opacity: 0.8;
+}
+
+.tixfin-notice--success {
+	border-style: solid;
+	border-color: rgba(0, 128, 0, 0.4);
+	opacity: 1;
+}
