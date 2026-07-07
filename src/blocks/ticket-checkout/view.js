@@ -21,7 +21,10 @@ import './style.css';
 		const div = document.createElement( 'div' );
 		div.textContent =
 			value === undefined || value === null ? '' : String( value );
-		return div.innerHTML;
+		// textContent → innerHTML escapes &, <, > but not quotes; this helper
+		// is also used inside double-quoted HTML attributes (e.g.
+		// data-ticket-type-id="${ escapeHtml( tt.id ) }"), so escape those too.
+		return div.innerHTML.replace( /"/g, '&quot;' ).replace( /'/g, '&#39;' );
 	}
 
 	function formatPrice( cents, currency ) {

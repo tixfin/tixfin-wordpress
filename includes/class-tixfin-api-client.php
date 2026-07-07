@@ -22,7 +22,7 @@ class Tixfin_Api_Client {
 	 *     @type string       $raw_body
 	 * }
 	 */
-	private function request( $method, $path, array $query = array(), $body = null, $bearer = '', $follow_redirects = true ) {
+	private function request( $method, $path, array $query = array(), $body = null, $bearer = '', $follow_redirects = true, $timeout = 8 ) {
 		$base_url = Tixfin_Settings::api_base_url();
 		$slug     = Tixfin_Settings::project_slug();
 
@@ -32,7 +32,12 @@ class Tixfin_Api_Client {
 
 		$url = untrailingslashit( $base_url ) . $path;
 		if ( ! empty( $query ) ) {
-			$url = add_query_arg( array_map( 'strval', $query ), $url );
+			// add_query_arg() does not urlencode values on its own — pre-encode
+			// each value ourselves so a value containing "&" or "=" (e.g. an
+			// attacker-supplied voucher code) can't inject extra query params
+			// into this outbound backend request.
+			$encoded_query = array_map( 'rawurlencode', array_map( 'strval', $query ) );
+			$url           = add_query_arg( $encoded_query, $url );
 		}
 
 		$headers = array(
@@ -47,7 +52,7 @@ class Tixfin_Api_Client {
 		$args = array(
 			'method'      => $method,
 			'headers'     => $headers,
-			'timeout'     => 15,
+			'timeout'     => $timeout,
 			'redirection' => $follow_redirects ? 5 : 0,
 		);
 
@@ -141,7 +146,7 @@ class Tixfin_Api_Client {
 			'size'      => (int) $size,
 		);
 
-		$cache_key = 'tixfin_catalog_' . md5( wp_json_encode( $query ) );
+		$cache_key = 'tixfin_catalog_' . md5( Tixfin_Settings::project_slug() . wp_json_encode( $query ) );
 
 		return $this->cached_get( $cache_key, function () use ( $query ) {
 			return $this->request( 'GET', '/tickets/catalog', $query );
@@ -178,7 +183,10 @@ class Tixfin_Api_Client {
 	 * }
 	 */
 	public function guest_purchase( array $body ) {
-		$result = $this->request( 'POST', '/tickets/purchase/guest', array(), $body, '', false );
+		// Longer timeout: unlike the read endpoints above (render-path GETs,
+		// tightened to a short default so a slow backend can't stall page
+		// loads), purchase may involve real-time payment-gateway calls.
+		$result = $this->request( 'POST', '/tickets/purchase/guest', array(), $body, '', false, 20 );
 
 		if ( is_wp_error( $result ) ) {
 			return $result;
