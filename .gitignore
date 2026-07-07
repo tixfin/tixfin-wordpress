@@ -1,0 +1,4 @@
+node_modules/
+build/*.asset.php.map
+*.log
+.DS_Store

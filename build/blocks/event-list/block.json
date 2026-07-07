@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tixfin/event-list",
+  "title": "Tixfin Event List",
+  "category": "widgets",
+  "icon": "calendar-alt",
+  "description": "Displays upcoming Tixfin events with a link to buy tickets.",
+  "keywords": [
+    "tixfin",
+    "events",
+    "tickets"
+  ],
+  "textdomain": "tixfin",
+  "attributes": {
+    "eventsPerPage": {
+      "type": "number",
+      "default": 6
+    },
+    "layout": {
+      "type": "string",
+      "default": "grid",
+      "enum": [
+        "grid",
+        "list"
+      ]
+    },
+    "detailPageId": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-view.css",
+  "editorStyle": "file:./index.css",
+  "render": "file:./render.php"
+}

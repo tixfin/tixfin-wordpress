@@ -1,0 +1,17 @@
+{
+	"name": "tixfin-wordpress",
+	"version": "0.1.0",
+	"description": "WordPress plugin for native Tixfin ticketing integration",
+	"private": true,
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js",
+		"lint:css": "wp-scripts lint-style",
+		"format": "wp-scripts format"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0"
+	}
+}

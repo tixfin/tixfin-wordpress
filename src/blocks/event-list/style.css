@@ -1,0 +1,48 @@
+.tixfin-event-list {
+	display: grid;
+	gap: 1.5rem;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.tixfin-event-list--list {
+	grid-template-columns: 1fr;
+}
+
+.tixfin-event-card {
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	border-radius: 6px;
+	padding: 1.25rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.tixfin-event-card__title {
+	margin: 0;
+	font-size: 1.1rem;
+}
+
+.tixfin-event-card__date,
+.tixfin-event-card__location {
+	margin: 0;
+	opacity: 0.75;
+	font-size: 0.9rem;
+}
+
+.tixfin-event-card__cta {
+	margin-top: auto;
+	display: inline-block;
+	padding: 0.5rem 1rem;
+	border-radius: 4px;
+	background: #1e1e1e;
+	color: #fff;
+	text-decoration: none;
+	text-align: center;
+}
+
+.tixfin-notice {
+	padding: 1rem;
+	border: 1px dashed rgba(0, 0, 0, 0.2);
+	border-radius: 4px;
+	opacity: 0.8;
+}
